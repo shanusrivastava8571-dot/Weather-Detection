@@ -1,0 +1,210 @@
+/* --- Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Container --- */
+.container {
+    width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    text-align: center;
+    color: #fff;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* --- Search Box --- */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: #ff7e5f;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #feb47b;
+}
+
+/* --- Glass Card for Weather --- */
+.glass-card {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    margin-top: 20px;
+}
+
+.weather img.icon {
+    width: 90px;
+    margin: 10px auto;
+}
+
+.weather p {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+/* --- Details --- */
+.details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.details p {
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 12px;
+    width: 48%;
+}
+
+/* --- Forecast --- */
+.forecast-title {
+    margin-top: 30px;
+    font-size: 22px;
+}
+
+.forecast {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.forecast .day {
+    background: rgba(255,255,255,0.15);
+    width: 120px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.forecast .day:hover {
+    transform: scale(1.05);
+}
+
+.forecast .day img {
+    width: 50px;
+}
+
+/* --- Hidden Elements --- */
+.hidden { display: none; }
+
+/* --- Error & Loading --- */
+.error {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+}
+
+.loading {
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* --- Weather Icon Animations --- */
+
+/* Sun spinning */
+.sun {
+    animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Clouds moving left-right */
+.cloud {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+/* Rain falling */
+.rain {
+    position: relative;
+}
+
+.rain::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: #00f;
+    left: 50%;
+    top: 0;
+    animation: fall 0.5s linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -20px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 50px; opacity: 0; }
+}
+
+/* Snow falling */
+.snow {
+    position: relative;
+}
+
+.snow::after {
+    content: '❄';
+    position: absolute;
+    font-size: 20px;
+    left: 50%;
+    top: -20px;
+    animation: snowFall 2s linear infinite;
+}
+
+@keyframes snowFall {
+    0% { top: -20px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 50px; opacity: 0; }
+}
